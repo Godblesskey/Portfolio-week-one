@@ -1,10 +1,40 @@
-console.log("Week 2 script.js loaded successfully.");
+console.log("Week 3 script.js loaded successfully.");
 
+const GITHUB_USERNAME = "Godblesskey";
+const GITHUB_REPOS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`;
+
+const themeToggle = document.querySelector("#theme-toggle");
 const menuToggle = document.querySelector("#menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
 const projectsContainer = document.querySelector("#projects-container");
 const filterButtons = document.querySelectorAll(".filter-btn");
+const reposStatus = document.querySelector("#repos-status");
+const reposContainer = document.querySelector("#repos-container");
+const languageFilter = document.querySelector("#language-filter");
 
+let fetchedRepos = [];
+
+// 1. Dark Mode with localStorage persistence
+function applySavedTheme() {
+  const savedTheme = localStorage.getItem("theme");
+  const isDark = savedTheme === "dark";
+  document.body.classList.toggle("dark", isDark);
+  if (themeToggle) {
+    themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+  }
+}
+
+applySavedTheme();
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const isDark = document.body.classList.toggle("dark");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+  });
+}
+
+// 2. Mobile Hamburger Navigation
 if (menuToggle && primaryNav) {
   menuToggle.addEventListener("click", () => {
     const isOpen = primaryNav.classList.toggle("open");
@@ -19,6 +49,7 @@ if (menuToggle && primaryNav) {
   });
 }
 
+// 3. Featured Projects Array & Filter (Week 2)
 const projects = [
   {
     title: "Structural Load Reference Sheet",
@@ -54,9 +85,13 @@ function renderProjects(selectedFilter = "All") {
     const card = document.createElement("article");
     card.className = "project-card";
 
+    const metaTop = document.createElement("div");
+    metaTop.className = "card-meta-top";
+
     const tagLabel = document.createElement("span");
     tagLabel.className = "project-tag";
     tagLabel.textContent = project.tags.join(" · ");
+    metaTop.appendChild(tagLabel);
 
     const heading = document.createElement("h3");
     heading.textContent = project.title;
@@ -69,7 +104,7 @@ function renderProjects(selectedFilter = "All") {
     anchor.href = project.link;
     anchor.innerHTML = "View Project &rarr;";
 
-    card.append(tagLabel, heading, desc, anchor);
+    card.append(metaTop, heading, desc, anchor);
     projectsContainer.appendChild(card);
   });
 }
@@ -78,10 +113,113 @@ filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     filterButtons.forEach((btn) => btn.classList.remove("active"));
     button.classList.add("active");
-
-    const selected = button.dataset.filter || "All";
-    renderProjects(selected);
+    renderProjects(button.dataset.filter || "All");
   });
 });
 
 renderProjects("All");
+
+// 4. Live GitHub Repos Fetch + Language Dropdown (Week 3)
+function populateLanguageDropdown(repos) {
+  if (!languageFilter) return;
+
+  const uniqueLanguages = Array.from(
+    new Set(repos.map((repo) => repo.language || "Other"))
+  ).sort();
+
+  languageFilter.innerHTML = '<option value="All">All Languages</option>';
+  uniqueLanguages.forEach((lang) => {
+    const option = document.createElement("option");
+    option.value = lang;
+    option.textContent = lang;
+    languageFilter.appendChild(option);
+  });
+}
+
+function renderRepos(selectedLanguage = "All") {
+  if (!reposContainer) return;
+
+  const visibleRepos =
+    selectedLanguage === "All"
+      ? fetchedRepos
+      : fetchedRepos.filter((repo) => (repo.language || "Other") === selectedLanguage);
+
+  reposContainer.innerHTML = "";
+
+  visibleRepos.forEach((repo) => {
+    const card = document.createElement("article");
+    card.className = "project-card";
+
+    const metaTop = document.createElement("div");
+    metaTop.className = "card-meta-top";
+
+    const langBadge = document.createElement("span");
+    langBadge.className = "project-tag";
+    langBadge.textContent = repo.language || "Other";
+
+    const stars = document.createElement("span");
+    stars.className = "star-badge";
+    stars.textContent = `★ ${repo.stargazers_count}`;
+
+    metaTop.append(langBadge, stars);
+
+    const name = document.createElement("h3");
+    name.textContent = repo.name;
+
+    const description = document.createElement("p");
+    description.textContent = repo.description || "No description yet.";
+
+    const repoLink = document.createElement("a");
+    repoLink.className = "card-link";
+    repoLink.href = repo.html_url;
+    repoLink.target = "_blank";
+    repoLink.rel = "noopener noreferrer";
+    repoLink.innerHTML = "View on GitHub &rarr;";
+
+    card.append(metaTop, name, description, repoLink);
+    reposContainer.appendChild(card);
+  });
+}
+
+async function loadRepos() {
+  if (!reposStatus || !reposContainer) return;
+
+  reposStatus.textContent = "Loading...";
+  reposStatus.classList.remove("error", "hidden");
+
+  try {
+    const response = await fetch(GITHUB_REPOS_URL);
+
+    if (!response.ok) {
+      throw new Error(`GitHub API error (${response.status})`);
+    }
+
+    const data = await response.json();
+
+    fetchedRepos = data.sort(
+      (a, b) => new Date(b.updated_at) - new Date(a.updated_at)
+    );
+
+    if (fetchedRepos.length === 0) {
+      reposStatus.textContent = "No public repositories found yet.";
+      return;
+    }
+
+    reposStatus.classList.add("hidden");
+    populateLanguageDropdown(fetchedRepos);
+    renderRepos("All");
+  } catch (error) {
+    console.error("Failed to fetch GitHub repos:", error);
+    reposStatus.textContent =
+      "Unable to load GitHub repositories right now. Please check your connection or try again later.";
+    reposStatus.classList.add("error");
+  }
+}
+
+if (languageFilter) {
+  languageFilter.addEventListener("change", (event) => {
+    renderRepos(event.target.value);
+  });
+}
+
+loadRepos();
