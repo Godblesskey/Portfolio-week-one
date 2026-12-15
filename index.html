@@ -11,20 +11,32 @@
     <div class="container header-inner">
       <a href="#about" class="brand">Godbless</a>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        id="menu-toggle"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-      >
-        &#9776;
-      </button>
+      <div class="header-controls">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+        >
+          Dark Mode
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          &#9776;
+        </button>
+      </div>
 
       <nav id="primary-nav" aria-label="Primary Navigation" class="nav-links">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
+        <a href="#github-repos">GitHub Repos</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -35,19 +47,22 @@
       <div class="container about-grid">
         <div class="profile-frame">
           <img
-            src="images/profile.jpg"
+            src="images/images/profile.jpg"
             alt="Portrait of Godbless, civil engineering graduate and aspiring web developer"
             class="profile-photo"
             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22><rect width=%22240%22 height=%22240%22 rx=%22120%22 fill=%22%231e293b%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23f8fafc%22 font-family=%22sans-serif%22 font-size=%2264%22 font-weight=%22bold%22>GB</text></svg>';"
           />
         </div>
         <div class="about-content">
-          <p class="eyebrow">Week 2 Portfolio</p>
+          <p class="eyebrow">Week 3 Portfolio</p>
           <h1>Hi, I'm Godbless.</h1>
           <p class="bio">
-            Civil engineering graduate with hands-on technical field experience and a growing focus on building clean, structured, responsive, and interactive web interfaces using HTML, CSS, and JavaScript.
+            Civil engineering graduate with hands-on technical field experience and a growing focus on building clean, structured, responsive, and data-driven web interfaces using HTML, CSS, and JavaScript.
           </p>
-          <a href="#projects" class="btn">View My Projects</a>
+          <div class="hero-actions">
+            <a href="#projects" class="btn">View My Projects</a>
+            <a href="#github-repos" class="btn btn-outline">Live GitHub Repos</a>
+          </div>
         </div>
       </div>
     </section>
@@ -67,13 +82,34 @@
       </div>
     </section>
 
+    <section id="github-repos" class="section repos-section">
+      <div class="container">
+        <div class="repos-header">
+          <div>
+            <h2>My GitHub Repos</h2>
+            <p class="section-subtitle">Live public repositories fetched directly from the GitHub REST API.</p>
+          </div>
+
+          <div class="language-filter-wrap">
+            <label for="language-filter" class="sr-only">Filter by language</label>
+            <select id="language-filter" class="language-select" aria-label="Filter repositories by language">
+              <option value="All">All Languages</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="repos-status" class="status-message" role="status">Loading...</p>
+        <div id="repos-container" class="projects-row"></div>
+      </div>
+    </section>
+
     <section id="contact" class="section contact-section">
       <div class="container contact-box">
         <h2>Contact</h2>
         <p>Open to engineering and junior technical opportunities, collaborations, and feedback.</p>
         <div class="contact-links">
           <a href="mailto:godbless.contact@example.com">godbless.contact@example.com</a>
-          <a href="https://github.com/Godblesskey/Portfolio-week-one" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/Godblesskey" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
