@@ -5,8 +5,28 @@
   --text-muted: #475569;
   --accent: #0f766e;
   --accent-hover: #115e59;
+  --accent-soft: rgba(15, 118, 110, 0.12);
   --border-color: #e2e8f0;
+  --card-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --error-bg: #fef2f2;
+  --error-text: #b91c1c;
+  --error-border: #fecaca;
   --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body.dark {
+  --bg-page: #0b1120;
+  --bg-surface: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --border-color: #334155;
+  --card-shadow: 0 6px 16px rgba(2, 6, 23, 0.45);
+  --error-bg: rgba(185, 28, 28, 0.16);
+  --error-text: #fca5a5;
+  --error-border: rgba(248, 113, 113, 0.35);
 }
 
 *,
@@ -27,6 +47,7 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 img {
@@ -39,8 +60,20 @@ a {
   text-decoration: none;
 }
 
-button {
+button,
+select {
   font-family: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
 }
 
 .container {
@@ -48,13 +81,14 @@ button {
   margin: 0 auto;
 }
 
-/* Header, Hamburger & Navbar (Mobile-first) */
+/* Header, Theme Toggle, Hamburger & Navbar */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .header-inner {
@@ -72,13 +106,36 @@ button {
   color: var(--accent);
 }
 
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle {
+  padding: 0.48rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .menu-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  font-size: 1.35rem;
+  width: 40px;
+  height: 40px;
+  font-size: 1.3rem;
   background-color: var(--bg-page);
   color: var(--text-primary);
   border: 1px solid var(--border-color);
@@ -163,14 +220,25 @@ button {
   max-width: 58ch;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .btn {
   display: inline-block;
   padding: 0.7rem 1.25rem;
   border-radius: 8px;
   background-color: var(--accent);
+  color: #0b1120;
+  font-weight: 700;
+  border: 1px solid var(--accent);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body:not(.dark) .btn {
   color: #ffffff;
-  font-weight: 600;
-  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .btn:hover,
@@ -178,7 +246,20 @@ button {
   background-color: var(--accent-hover);
 }
 
-/* Filter Buttons */
+.btn-outline {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+body:not(.dark) .btn-outline {
+  color: var(--accent);
+}
+
+.btn-outline:hover {
+  background-color: var(--accent-soft);
+}
+
+/* Filter Buttons & Language Dropdown */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -205,11 +286,62 @@ button {
   color: #ffffff;
 }
 
-/* Projects Flex Column (Mobile) -> Row (Desktop) */
+body.dark .filter-btn.active {
+  color: #0b1120;
+}
+
+.repos-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.repos-header .section-subtitle {
+  margin-bottom: 0;
+}
+
+.language-select {
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Projects & GitHub Repos Cards */
 .projects-section {
   background-color: var(--bg-surface);
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
+}
+
+.repos-section {
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.status-message {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.status-message.error {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border-color: var(--error-border);
+}
+
+.status-message.hidden {
+  display: none;
 }
 
 .projects-row {
@@ -224,16 +356,27 @@ button {
   flex-direction: column;
   justify-content: space-between;
   padding: 1.5rem;
-  background-color: var(--bg-page);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  box-shadow: var(--card-shadow);
   transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.projects-section .project-card {
+  background-color: var(--bg-page);
 }
 
 .project-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.1);
+}
+
+.card-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
 }
 
 .project-tag {
@@ -242,15 +385,21 @@ button {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--accent);
-  background-color: rgba(15, 118, 110, 0.1);
+  background-color: var(--accent-soft);
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
-  margin-bottom: 0.65rem;
+}
+
+.star-badge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .project-card h3 {
   margin: 0 0 0.5rem;
   font-size: 1.15rem;
+  overflow-wrap: anywhere;
 }
 
 .project-card p {
@@ -273,7 +422,7 @@ button {
   border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 1.75rem;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  box-shadow: var(--card-shadow);
 }
 
 .contact-box p {
@@ -320,7 +469,7 @@ button {
   color: var(--accent);
 }
 
-/* Larger Screens: Hide hamburger, show horizontal nav, place cards in a row */
+/* Larger Screens */
 @media (min-width: 768px) {
   .menu-toggle {
     display: none;
@@ -336,6 +485,10 @@ button {
     gap: 1.5rem;
   }
 
+  .header-controls {
+    order: 3;
+  }
+
   .about-grid {
     flex-direction: row;
     align-items: center;
@@ -345,6 +498,12 @@ button {
   .profile-photo {
     width: 180px;
     height: 180px;
+  }
+
+  .repos-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
   }
 
   .projects-row {
