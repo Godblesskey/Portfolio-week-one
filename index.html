@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Godbless | Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Godbless, civil engineering graduate and web developer, featuring responsive layouts, dynamic project filters, live GitHub repositories, and an accessible contact form."
+  />
+  <title>Godbless | Civil Engineering &amp; Web Portfolio</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -54,14 +58,14 @@
           />
         </div>
         <div class="about-content">
-          <p class="eyebrow">Week 3 Portfolio</p>
+          <p class="eyebrow">Week 4 Portfolio</p>
           <h1>Hi, I'm Godbless.</h1>
           <p class="bio">
-            Civil engineering graduate with hands-on technical field experience and a growing focus on building clean, structured, responsive, and data-driven web interfaces using HTML, CSS, and JavaScript.
+            Civil engineering graduate with hands-on technical field experience and a growing focus on building clean, structured, accessible, and data-driven web interfaces using HTML, CSS, and JavaScript.
           </p>
           <div class="hero-actions">
             <a href="#projects" class="btn">View My Projects</a>
-            <a href="#github-repos" class="btn btn-outline">Live GitHub Repos</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
           </div>
         </div>
       </div>
@@ -98,7 +102,7 @@
           </div>
         </div>
 
-        <p id="repos-status" class="status-message" role="status">Loading...</p>
+        <p id="repos-status" class="status-message" role="status" aria-live="polite">Loading...</p>
         <div id="repos-container" class="projects-row"></div>
       </div>
     </section>
@@ -107,6 +111,48 @@
       <div class="container contact-box">
         <h2>Contact</h2>
         <p>Open to engineering and junior technical opportunities, collaborations, and feedback.</p>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="contact-name">Name</label>
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              placeholder="Your full name"
+              autocomplete="name"
+            />
+            <span id="name-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Email</label>
+            <input
+              type="email"
+              id="contact-email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+            />
+            <span id="email-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              placeholder="Write your message (at least 20 characters)..."
+            ></textarea>
+            <span id="message-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn">Send Message</button>
+
+          <p id="form-feedback" class="form-feedback hidden" role="status" aria-live="polite"></p>
+        </form>
+
         <div class="contact-links">
           <a href="mailto:godbless.contact@example.com">godbless.contact@example.com</a>
           <a href="https://github.com/Godblesskey" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -125,4 +171,5 @@
 
   <script src="script.js"></script>
 </body>
-</html>
+      </html>
+      
