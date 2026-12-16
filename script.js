@@ -1,4 +1,4 @@
-console.log("Week 3 script.js loaded successfully.");
+console.log("Week 4 script.js loaded successfully.");
 
 const GITHUB_USERNAME = "Godblesskey";
 const GITHUB_REPOS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`;
@@ -11,6 +11,15 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 const reposStatus = document.querySelector("#repos-status");
 const reposContainer = document.querySelector("#repos-container");
 const languageFilter = document.querySelector("#language-filter");
+
+const contactForm = document.querySelector("#contact-form");
+const nameInput = document.querySelector("#contact-name");
+const emailInput = document.querySelector("#contact-email");
+const messageInput = document.querySelector("#contact-message");
+const nameError = document.querySelector("#name-error");
+const emailError = document.querySelector("#email-error");
+const messageError = document.querySelector("#message-error");
+const formFeedback = document.querySelector("#form-feedback");
 
 let fetchedRepos = [];
 
@@ -55,19 +64,19 @@ const projects = [
     title: "Structural Load Reference Sheet",
     description: "Clean single-page reference layout organizing beam and slab calculation notes.",
     tags: ["HTML/CSS"],
-    link: "#"
+    link: "#contact"
   },
   {
     title: "Site Inspection Checklist UI",
     description: "Structured field-ready checklist card layout built with semantic HTML and CSS.",
     tags: ["HTML/CSS"],
-    link: "#"
+    link: "#contact"
   },
   {
     title: "Interactive Project Filter & Menu",
     description: "Dynamic card renderer and mobile navigation toggle powered by JavaScript arrays and events.",
     tags: ["JavaScript", "HTML/CSS"],
-    link: "#"
+    link: "#contact"
   }
 ];
 
@@ -223,3 +232,80 @@ if (languageFilter) {
 }
 
 loadRepos();
+
+// 5. Contact Form Validation (Week 4)
+function setFieldState(inputEl, errorEl, message) {
+  if (inputEl) {
+    inputEl.classList.toggle("invalid", Boolean(message));
+    inputEl.setAttribute("aria-invalid", message ? "true" : "false");
+  }
+  if (errorEl) {
+    errorEl.textContent = message;
+  }
+}
+
+function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+if (contactForm && nameInput && emailInput && messageInput) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const nameVal = nameInput.value.trim();
+    const emailVal = emailInput.value.trim();
+    const messageVal = messageInput.value.trim();
+
+    let isValid = true;
+
+    if (!nameVal) {
+      setFieldState(nameInput, nameError, "Please enter your name.");
+      isValid = false;
+    } else {
+      setFieldState(nameInput, nameError, "");
+    }
+
+    if (!emailVal) {
+      setFieldState(emailInput, emailError, "Please enter your email address.");
+      isValid = false;
+    } else if (!isValidEmail(emailVal)) {
+      setFieldState(emailInput, emailError, "Please enter a valid email address (e.g., name@example.com).");
+      isValid = false;
+    } else {
+      setFieldState(emailInput, emailError, "");
+    }
+
+    if (!messageVal) {
+      setFieldState(messageInput, messageError, "Please enter a message.");
+      isValid = false;
+    } else if (messageVal.length < 20) {
+      setFieldState(
+        messageInput,
+        messageError,
+        `Message must be at least 20 characters (${messageVal.length}/20).`
+      );
+      isValid = false;
+    } else {
+      setFieldState(messageInput, messageError, "");
+    }
+
+    if (!isValid) {
+      if (formFeedback) {
+        formFeedback.textContent = "Please fix the highlighted fields above before submitting.";
+        formFeedback.className = "form-feedback error";
+      }
+      return;
+    }
+
+    if (formFeedback) {
+      formFeedback.textContent = `Thank you, ${nameVal}! Your message has been validated and recorded.`;
+      formFeedback.className = "form-feedback success";
+    }
+
+    contactForm.reset();
+    setFieldState(nameInput, nameError, "");
+    setFieldState(emailInput, emailError, "");
+    setFieldState(messageInput, messageError, "");
+  });
+                         }
+      
